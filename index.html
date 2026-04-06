@@ -74,9 +74,10 @@ nav.scrolled{background:rgba(14,12,11,.97)!important;backdrop-filter:blur(12px)}
 .section-divider hr{border:none;border-top:1px solid var(--text-dim)}
 
 /* REVEAL — fixed: use CSS animation triggered by .visible class, fallback shows content */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
-.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal{transition:opacity .8s ease,transform .8s ease}
 .reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}.reveal-d3{transition-delay:.3s}
+html.js-loaded .reveal{opacity:0;transform:translateY(28px)}
+html.js-loaded .reveal.visible{opacity:1;transform:translateY(0)}
 
 /* ABOUT */
 .about{padding:8rem 2.8rem;display:grid;grid-template-columns:1fr 1.4fr;gap:6rem;align-items:center;max-width:1200px;margin:0 auto}
@@ -208,7 +209,7 @@ footer{border-top:1px solid var(--text-dim);padding:2rem 2.8rem;display:flex;ali
     <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <a href="mailto:mariagusmercado@gmail.com" class="nav-cta">Hire me</a>
+  <a href="/cdn-cgi/l/email-protection#b0ddd1c2d9d1d7c5c3ddd5c2d3d1d4dff0d7ddd1d9dc9ed3dfdd" class="nav-cta">Hire me</a>
 </nav>
 
 <!-- HERO -->
@@ -224,7 +225,7 @@ footer{border-top:1px solid var(--text-dim);padding:2rem 2.8rem;display:flex;ali
     <span class="hero-scroll">Scroll</span>
   </div>
   <div class="hero-image">
-      <img src="C:\Users\agusm\OneDrive\Escritorio\Portfolio\images\Hampton court.jpg">
+      <img src="images/Hampton court.jpg">
     <div class="hero-stats">
       <div class="stat"><div class="stat-num">3</div><div class="stat-label">Projects</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-label">Languages</div></div>
@@ -244,7 +245,7 @@ footer{border-top:1px solid var(--text-dim);padding:2rem 2.8rem;display:flex;ali
 <section class="about" id="about">
   <div class="about-image-wrap reveal">
     <div class="about-image-frame">
-      <img src="C:\Users\agusm\OneDrive\Escritorio\Portfolio\images\44.png" alt="Profile picture of María Agustina Mercado Aragona">
+      <img src="images/44.png" alt="Profile picture of María Agustina Mercado Aragona">
     </div>
     <div class="about-image-border"></div>
     <div class="about-location">📍 Buenos Aires, Argentina</div>
@@ -285,8 +286,8 @@ footer{border-top:1px solid var(--text-dim);padding:2rem 2.8rem;display:flex;ali
     <div class="project-visual">
       <div class="carousel" id="c-bc">
         <div class="carousel-slides" id="cs-bc">
-          <div class="carousel-slide"><img src="C:\Users\agusm\OneDrive\Escritorio\Portfolio\images\BC_1.png" alt="BookCrush app screen 1"/></div>
-          <div class="carousel-slide"><img src="C:\Users\agusm\OneDrive\Escritorio\Portfolio\images\BC_2.png" alt="BookCrush app screen 2"/></div>
+          <div class="carousel-slide"><img src="images/BC_1.png" alt="BookCrush app screen 1"/></div>
+          <div class="carousel-slide"><img src="images/BC_2.png" alt="BookCrush app screen 2"/></div>
         </div>
         <button class="carousel-btn prev" onclick="slide('bc',-1)" aria-label="Previous">&#8592;</button>
         <button class="carousel-btn next" onclick="slide('bc',1)" aria-label="Next">&#8594;</button>
@@ -306,7 +307,7 @@ footer{border-top:1px solid var(--text-dim);padding:2rem 2.8rem;display:flex;ali
           <span class="pill h">Figma</span><span class="pill h">UX Research</span><span class="pill">Empathy Mapping</span><span class="pill">Card Sorting</span><span class="pill">User Personas</span><span class="pill">Journey Map</span><span class="pill">Site Map</span><span class="pill">Task Flow</span>
         </div>
       </div>
-      <a href="https://www.figma.com/proto/eOQg4k7ViPvvLpiOfPTiN1/BookCrush?node-id=102-514&t=HZFjSqo9W2No1U0u-1" target="_blank" class="project-link">View Prototype</a>
+      <div style="display:flex;flex-direction:column;gap:.8rem;align-items:flex-start"><button onclick="openCS()" class="btn-primary" style="cursor:pointer;border:none;font-family:var(--sans)">View Case Study</button><a href="https://www.figma.com/proto/eOQg4k7ViPvvLpiOfPTiN1/BookCrush?node-id=102-514&t=HZFjSqo9W2No1U0u-1" target="_blank" class="project-link">View Prototype</a></div>
     </div>
   </article>
 
@@ -315,8 +316,8 @@ footer{border-top:1px solid var(--text-dim);padding:2rem 2.8rem;display:flex;ali
     <div class="project-visual">
       <div class="carousel" id="c-hs">
         <div class="carousel-slides" id="cs-hs">
-          <div class="carousel-slide"><img src="C:\Users\agusm\OneDrive\Escritorio\Portfolio\images\HS_1.png" alt="Hilando Sueños mockup 1"/></div>
-          <div class="carousel-slide"><img src="C:\Users\agusm\OneDrive\Escritorio\Portfolio\images\HS_2.png" alt="Hilando Sueños mockup 2"/></div>
+          <div class="carousel-slide"><img src="images/HS_1.png" alt="Hilando Sueños mockup 1"/></div>
+          <div class="carousel-slide"><img src="images/HS_2.png" alt="Hilando Sueños mockup 2"/></div>
         </div>
         <button class="carousel-btn prev" onclick="slide('hs',-1)" aria-label="Previous">&#8592;</button>
         <button class="carousel-btn next" onclick="slide('hs',1)" aria-label="Next">&#8594;</button>
@@ -470,62 +471,382 @@ footer{border-top:1px solid var(--text-dim);padding:2rem 2.8rem;display:flex;ali
   <span class="footer-copy">UI Designer · Front-End Developer · Buenos Aires</span>
 </footer>
 
-<script>
-// ── CAROUSEL ──
-const state = {};
-function initCarousel(id) {
-  state[id] = 0;
-}
-['bc','hs','ka'].forEach(initCarousel);
 
+<style>
+.cs-overlay{position:fixed;inset:0;z-index:1000;background:var(--bg);overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.cs-overlay.open{opacity:1;pointer-events:all}
+.cs-header{position:sticky;top:0;z-index:10;background:rgba(14,12,11,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--text-dim);padding:1.2rem 2.8rem;display:flex;align-items:center;justify-content:space-between}
+.cs-header-left{display:flex;align-items:center;gap:1.2rem}
+.cs-back{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);background:none;border:1px solid var(--text-dim);padding:.4rem .9rem;border-radius:2px;cursor:pointer;transition:all .3s;font-family:var(--sans)}
+.cs-back:hover{border-color:var(--accent);color:var(--accent)}
+.cs-header-title{font-family:var(--serif);font-size:1.1rem;color:var(--text);font-weight:300}
+.cs-header-title span{color:var(--accent)}
+.cs-progress{display:flex;gap:.3rem;align-items:center}
+.cs-progress-dot{width:5px;height:5px;border-radius:50%;background:var(--text-dim);border:none;cursor:pointer;transition:all .3s;padding:0}
+.cs-progress-dot.active{background:var(--accent);width:16px;border-radius:3px}
+.cs-body{max-width:1100px;margin:0 auto;padding:5rem 2.8rem 8rem}
+.cs-section{margin-bottom:6rem}
+.cs-section-label{font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem;display:flex;align-items:center;gap:.6rem}
+.cs-section-label::before{content:'';width:22px;height:1px;background:var(--accent)}
+.cs-section-heading{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.8rem);font-weight:300;line-height:1.1;color:var(--text);margin-bottom:1.6rem}
+.cs-section-heading em{font-style:italic;color:var(--accent-light)}
+.cs-body-text{font-size:.9rem;line-height:1.9;color:var(--text-muted);max-width:720px}
+.cs-body-text strong{color:var(--text);font-weight:400}
+.cs-hero-band{background:var(--surface);border:1px solid var(--text-dim);border-radius:4px;padding:3.5rem;margin-top:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.cs-hero-stat{padding:2rem;border:1px solid var(--text-dim);border-radius:3px;text-align:center}
+.cs-hero-stat-num{font-family:var(--serif);font-size:3rem;color:var(--accent);line-height:1;margin-bottom:.4rem}
+.cs-hero-stat-label{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted)}
+.cs-problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+.cs-problem-card{background:var(--surface);border:1px solid var(--text-dim);border-radius:3px;padding:2rem}
+.cs-problem-card-title{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem}
+.cs-problem-card p{font-size:.88rem;line-height:1.8;color:var(--text-muted)}
+.cs-problem-card p strong{color:var(--text);font-weight:400}
+.cs-tweets{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.cs-tweet{background:var(--surface);border:1px solid var(--text-dim);border-radius:8px;padding:1.4rem}
+.cs-tweet-handle{font-size:.7rem;color:var(--accent);margin-bottom:.6rem;font-weight:500}
+.cs-tweet-text{font-size:.85rem;line-height:1.7;color:var(--text-muted)}
+.cs-tweet-text strong{color:var(--text);font-weight:400}
+.cs-bench{width:100%;border-collapse:collapse;margin-top:2rem;font-size:.83rem}
+.cs-bench th{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);padding:.8rem 1rem;border-bottom:1px solid var(--text-dim);text-align:left;font-weight:400}
+.cs-bench td{padding:.9rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:var(--text-muted);vertical-align:top;line-height:1.6}
+.cs-bench td:first-child{color:var(--text);font-weight:400}
+.cs-bench .good{color:#7ec88a}.cs-bench .bad{color:#d4746a}.cs-bench .mid{color:#c4a44b}
+.cs-survey-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.cs-survey-card{background:var(--surface);border:1px solid var(--text-dim);border-radius:3px;padding:1.8rem;text-align:center}
+.cs-survey-num{font-family:var(--serif);font-size:2.8rem;color:var(--accent);line-height:1;margin-bottom:.4rem}
+.cs-survey-label{font-size:.72rem;line-height:1.6;color:var(--text-muted)}
+.cs-bars{display:flex;flex-direction:column;gap:.8rem;margin-top:2rem}
+.cs-bar-row{display:flex;align-items:center;gap:1rem}
+.cs-bar-label{font-size:.78rem;color:var(--text-muted);width:180px;flex-shrink:0;text-align:right}
+.cs-bar-track{flex:1;height:6px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.cs-bar-fill{height:100%;border-radius:3px;background:var(--accent);width:0%;transition:width 1.2s ease}
+.cs-bar-pct{font-size:.72rem;color:var(--accent);width:36px;flex-shrink:0}
+.cs-personas{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+.cs-persona{background:var(--surface);border:1px solid var(--text-dim);border-radius:4px;overflow:hidden}
+.cs-persona-header{background:var(--surface2);padding:1.6rem;border-bottom:1px solid var(--text-dim)}
+.cs-persona-quote{font-family:var(--serif);font-size:1rem;font-style:italic;color:var(--accent-light);line-height:1.4;margin-bottom:1rem}
+.cs-persona-name{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text);margin-bottom:.2rem}
+.cs-persona-bio{font-size:.75rem;color:var(--text-muted)}
+.cs-persona-body{padding:1.6rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.cs-persona-section-title{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
+.cs-persona-list{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.cs-persona-list li{font-size:.78rem;color:var(--text-muted);padding-left:.9rem;position:relative;line-height:1.5}
+.cs-persona-list li::before{content:'';position:absolute;left:0;top:.55em;width:3px;height:3px;background:var(--accent);border-radius:50%}
+.cs-journey{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:2rem;background:var(--text-dim)}
+.cs-journey-stage{background:var(--surface);padding:1.8rem 1.4rem}
+.cs-journey-num{font-family:var(--serif);font-size:2rem;color:var(--text-dim);line-height:1;margin-bottom:.6rem}
+.cs-journey-title{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem}
+.cs-journey-emotion{font-family:var(--serif);font-style:italic;font-size:.88rem;color:var(--text-muted);margin-bottom:.8rem;border-left:2px solid var(--accent-border);padding-left:.7rem;line-height:1.5}
+.cs-journey-opp-title{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);margin-bottom:.5rem;margin-top:1rem}
+.cs-journey-opp{font-size:.78rem;color:var(--text-muted);line-height:1.6}
+.cs-sitemap-root{text-align:center;margin-bottom:2rem}
+.cs-sitemap-node-main{display:inline-block;background:var(--accent);color:var(--bg);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;padding:.6rem 1.4rem;border-radius:2px;font-weight:500}
+.cs-sitemap-branches{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--text-dim)}
+.cs-sitemap-branch{background:var(--surface2);padding:1.4rem 1rem}
+.cs-sitemap-branch-title{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;padding-bottom:.6rem;border-bottom:1px solid var(--text-dim)}
+.cs-sitemap-items{display:flex;flex-direction:column;gap:.4rem}
+.cs-sitemap-item{font-size:.73rem;color:var(--text-muted);padding:.3rem .5rem;border:1px solid transparent;border-radius:2px;line-height:1.4}
+.cs-conclusions{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.cs-conclusion-item{background:var(--surface);border:1px solid var(--text-dim);border-radius:3px;padding:1.6rem;display:flex;gap:1rem}
+.cs-conclusion-num{font-family:var(--serif);font-size:1.8rem;color:var(--accent);line-height:1;flex-shrink:0;width:32px}
+.cs-conclusion-text{font-size:.85rem;line-height:1.75;color:var(--text-muted)}
+.cs-conclusion-text strong{color:var(--text);font-weight:400}
+.cs-mvp{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+.cs-mvp-col-title{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:1rem;padding-bottom:.6rem;border-bottom:1px solid var(--text-dim)}
+.cs-mvp-col-title.must{color:#7ec88a}.cs-mvp-col-title.nice{color:var(--text-muted)}
+.cs-mvp-list{display:flex;flex-direction:column;gap:.5rem}
+.cs-mvp-item{font-size:.83rem;color:var(--text-muted);padding:.6rem .9rem;border:1px solid var(--text-dim);border-radius:2px;line-height:1.5}
+.cs-mvp-item.must-item{border-left:3px solid rgba(126,200,138,.4)}
+.cs-mvp-item.nice-item{border-left:3px solid var(--text-dim)}
+.cs-cta-band{background:var(--surface);border:1px solid var(--accent-border);border-radius:4px;padding:3rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;margin-top:4rem}
+.cs-cta-text h3{font-family:var(--serif);font-size:1.8rem;font-weight:300;color:var(--text);margin-bottom:.5rem;line-height:1.1}
+.cs-cta-text h3 em{font-style:italic;color:var(--accent-light)}
+.cs-cta-text p{font-size:.85rem;color:var(--text-muted)}
+.cs-cta-btn{font-family:var(--sans);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bg);background:var(--accent);text-decoration:none;padding:.9rem 2rem;border-radius:2px;transition:all .3s;font-weight:500;white-space:nowrap;flex-shrink:0}
+.cs-cta-btn:hover{background:var(--accent-light)}
+@media(max-width:900px){
+  .cs-hero-band,.cs-problem-grid,.cs-personas,.cs-conclusions,.cs-mvp{grid-template-columns:1fr}
+  .cs-tweets,.cs-survey-grid{grid-template-columns:1fr 1fr}
+  .cs-journey{grid-template-columns:1fr 1fr}
+  .cs-sitemap-branches{grid-template-columns:1fr 1fr}
+  .cs-cta-band{flex-direction:column;text-align:center}
+  .cs-body{padding:3rem 1.4rem 6rem}
+  .cs-header{padding:1rem 1.4rem}
+  .cs-bar-label{width:120px}
+}
+@media(max-width:600px){
+  .cs-survey-grid,.cs-journey,.cs-sitemap-branches,.cs-persona-body{grid-template-columns:1fr}
+}
+</style>
+
+<div class="cs-overlay" id="cs-overlay" role="dialog" aria-modal="true">
+  <div class="cs-header">
+    <div class="cs-header-left">
+      <button class="cs-back" onclick="closeCS()">&#8592; Back</button>
+      <span class="cs-header-title">BookCrush &#8212; <span>Case Study</span></span>
+    </div>
+    <div class="cs-progress" id="cs-progress-dots"></div>
+  </div>
+  <div class="cs-body">
+    <div class="cs-section" data-cs-section="0">
+      <p class="cs-section-label">Overview</p>
+      <h2 class="cs-section-heading">Finding your next<br/><em>literary obsession</em></h2>
+      <p class="cs-body-text">A full end-to-end UX project from identifying a real user problem to delivering an interactive prototype. BookCrush is a Tinder-style book recommendation app designed to cut through choice overload and connect readers with books that genuinely match their taste.</p>
+      <div class="cs-hero-band">
+        <div style="grid-column:1/-1;margin-bottom:1rem"><p style="font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted)">Project at a glance</p></div>
+        <div class="cs-hero-stat"><div class="cs-hero-stat-num">25</div><div class="cs-hero-stat-label">Survey respondents</div></div>
+        <div class="cs-hero-stat"><div class="cs-hero-stat-num">3</div><div class="cs-hero-stat-label">User interviews</div></div>
+        <div class="cs-hero-stat"><div class="cs-hero-stat-num">10</div><div class="cs-hero-stat-label">Card sort participants</div></div>
+        <div class="cs-hero-stat"><div class="cs-hero-stat-num">3</div><div class="cs-hero-stat-label">Competitors benchmarked</div></div>
+        <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.5rem;padding-top:1rem;border-top:1px solid var(--text-dim)">
+          <span style="font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .75rem;border-radius:20px;border:1px solid var(--accent-border);color:var(--accent);background:var(--accent-dim)">Role: UI + UX Designer</span>
+          <span style="font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .75rem;border-radius:20px;border:1px solid var(--text-dim);color:var(--text-muted)">Tool: Figma</span>
+          <span style="font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .75rem;border-radius:20px;border:1px solid var(--text-dim);color:var(--text-muted)">Language: Spanish</span>
+          <span style="font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .75rem;border-radius:20px;border:1px solid var(--text-dim);color:var(--text-muted)">Type: Mobile App</span>
+        </div>
+      </div>
+      <div class="cs-problem-grid">
+        <div class="cs-problem-card"><p class="cs-problem-card-title">The Problem</p><p>Readers are saturated with options and paradoxically <strong>cannot decide what to read next</strong>. More recommendations means more paralysis.</p></div>
+        <div class="cs-problem-card"><p class="cs-problem-card-title">The Solution</p><p>Based on genre, tropes and mood, the app surfaces <strong>a small curated set of daily matches</strong> via swipe-based interaction.</p></div>
+        <div class="cs-problem-card"><p class="cs-problem-card-title">The User</p><p>Women readers aged 20&#8211;35, active on social reading platforms, who want <strong>recommendations beyond trending titles</strong>.</p></div>
+        <div class="cs-problem-card"><p class="cs-problem-card-title">The Goal</p><p>Connect readers with their next favourite book. <strong>Reduce frustration</strong> by replacing infinite lists with focused discovery.</p></div>
+      </div>
+    </div>
+    <div class="cs-section" data-cs-section="1">
+      <p class="cs-section-label">Problem Validation</p>
+      <h2 class="cs-section-heading">The problem was already<br/><em>everywhere</em></h2>
+      <p class="cs-body-text">Before any formal research, social media confirmed the problem was real. Readers were not struggling with access to books &#8212; they were drowning in <strong>too many choices and not enough signal</strong>.</p>
+      <div class="cs-tweets">
+        <div class="cs-tweet"><div class="cs-tweet-handle">@foxballad</div><div class="cs-tweet-text"><strong>tantos libros en el mundo y no se que leer</strong></div></div>
+        <div class="cs-tweet"><div class="cs-tweet-handle">@cadaverdetrola</div><div class="cs-tweet-text">no se que leer <strong>(tiene mil libros descargados pero ninguno le convence lo suficiente)</strong></div></div>
+        <div class="cs-tweet"><div class="cs-tweet-handle">@YUJISWEET</div><div class="cs-tweet-text"><strong>me siento perdida ante toda mi biblioteca de pendientes</strong>, porque no se que elegir</div></div>
+        <div class="cs-tweet"><div class="cs-tweet-handle">@enyabooks</div><div class="cs-tweet-text"><strong>amigas no se que leer</strong></div></div>
+      </div>
+    </div>
+    <div class="cs-section" data-cs-section="2">
+      <p class="cs-section-label">Competitive Analysis</p>
+      <h2 class="cs-section-heading">What already existed &#8212;<br/><em>and where it fell short</em></h2>
+      <p class="cs-body-text">Three competitors benchmarked across interface, onboarding friction, personalisation, and language. All three were English-only. None offered swipe-based matching.</p>
+      <table class="cs-bench">
+        <thead><tr><th>Criteria</th><th>What Should I Read Next</th><th>Goodreads</th><th>Bookfinity</th></tr></thead>
+        <tbody>
+          <tr><td>Registration friction</td><td class="good">1 step (optional)</td><td class="bad">4 steps</td><td class="bad">5 steps</td></tr>
+          <tr><td>Start getting recommendations</td><td class="good">2 steps</td><td class="bad">4 steps</td><td class="good">2 steps</td></tr>
+          <tr><td>Interface quality</td><td class="mid">Simple, functional</td><td class="bad">Outdated, confusing</td><td class="good">Modern, engaging</td></tr>
+          <tr><td>Personalisation</td><td class="bad">Low &#8212; crowd-driven</td><td class="mid">Medium</td><td class="mid">Moderate</td></tr>
+          <tr><td>Language support</td><td class="bad">English only</td><td class="bad">English only</td><td class="bad">English only</td></tr>
+          <tr><td>Mobile app</td><td class="bad">Web only</td><td class="good">Yes</td><td class="bad">Web only</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cs-section" data-cs-section="3">
+      <p class="cs-section-label">User Research</p>
+      <h2 class="cs-section-heading">25 readers.<br/><em>One clear pattern.</em></h2>
+      <p class="cs-body-text">A survey of 25 women readers aged 20&#8211;35 validated the proto-persona: too many options combined with too little time.</p>
+      <div class="cs-survey-grid">
+        <div class="cs-survey-card"><div class="cs-survey-num">64%</div><div class="cs-survey-label">cited too many options as their biggest challenge</div></div>
+        <div class="cs-survey-card"><div class="cs-survey-num">52%</div><div class="cs-survey-label">said lack of time was a major barrier</div></div>
+        <div class="cs-survey-card"><div class="cs-survey-num">64%</div><div class="cs-survey-label">wanted mood-based recommendations &#8212; top preference</div></div>
+        <div class="cs-survey-card"><div class="cs-survey-num">44%</div><div class="cs-survey-label">frustrated by too many conflicting recommendations</div></div>
+        <div class="cs-survey-card"><div class="cs-survey-num">80%</div><div class="cs-survey-label">aged 18&#8211;32, confirming the target demographic</div></div>
+        <div class="cs-survey-card"><div class="cs-survey-num">3</div><div class="cs-survey-label">in-depth interviews to deepen findings</div></div>
+      </div>
+      <div style="margin-top:3rem">
+        <p class="cs-section-label" style="margin-bottom:1rem">What readers wanted from recommendations</p>
+        <div class="cs-bars" id="cs-bars">
+          <div class="cs-bar-row"><span class="cs-bar-label">By mood</span><div class="cs-bar-track"><div class="cs-bar-fill" data-width="64%"></div></div><span class="cs-bar-pct">64%</span></div>
+          <div class="cs-bar-row"><span class="cs-bar-label">By season / moment</span><div class="cs-bar-track"><div class="cs-bar-fill" data-width="48%"></div></div><span class="cs-bar-pct">48%</span></div>
+          <div class="cs-bar-row"><span class="cs-bar-label">By life situation</span><div class="cs-bar-track"><div class="cs-bar-fill" data-width="36%"></div></div><span class="cs-bar-pct">36%</span></div>
+          <div class="cs-bar-row"><span class="cs-bar-label">By genre / trope</span><div class="cs-bar-track"><div class="cs-bar-fill" data-width="30%"></div></div><span class="cs-bar-pct">30%</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="cs-section" data-cs-section="4">
+      <p class="cs-section-label">User Personas</p>
+      <h2 class="cs-section-heading">Two readers.<br/><em>Same problem, different context.</em></h2>
+      <div class="cs-personas">
+        <div class="cs-persona">
+          <div class="cs-persona-header">
+            <p class="cs-persona-quote">&#8220;Si la vida no te da aventuras hay que salir a buscarlas&#8221;</p>
+            <p class="cs-persona-name">Valeria Torres &#183; 29</p>
+            <p class="cs-persona-bio">UX Designer, Buenos Aires &#183; Fantasy, romantasy, sci-fi</p>
+          </div>
+          <div class="cs-persona-body">
+            <div><p class="cs-persona-section-title">Goals</p><ul class="cs-persona-list"><li>Books aligned with her real taste</li><li>Save and organise reading lists</li><li>Recs beyond trending titles</li></ul></div>
+            <div><p class="cs-persona-section-title">Frustrations</p><ul class="cs-persona-list"><li>Generic recs on Goodreads</li><li>No app with careful aesthetics</li><li>Lost after finishing a book she loved</li></ul></div>
+          </div>
+        </div>
+        <div class="cs-persona">
+          <div class="cs-persona-header">
+            <p class="cs-persona-quote">&#8220;So&#241;ando con volar en dragones, obligada a vivir con el excel&#8221;</p>
+            <p class="cs-persona-name">Martina Rodr&#237;guez &#183; 32</p>
+            <p class="cs-persona-bio">Systems Analyst, C&#243;rdoba &#183; Mystery, thriller, classic sci-fi</p>
+          </div>
+          <div class="cs-persona-body">
+            <div><p class="cs-persona-section-title">Goals</p><ul class="cs-persona-list"><li>Books that fit her limited time</li><li>Simple low-friction experience</li><li>Rebuild a reading habit</li></ul></div>
+            <div><p class="cs-persona-section-title">Frustrations</p><ul class="cs-persona-list"><li>Overwhelmed by options</li><li>No time for long reviews</li><li>Goodreads feels outdated</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cs-section" data-cs-section="5">
+      <p class="cs-section-label">Journey Map</p>
+      <h2 class="cs-section-heading">Following Valeria<br/><em>through the frustration</em></h2>
+      <div class="cs-journey">
+        <div class="cs-journey-stage"><div class="cs-journey-num">01</div><p class="cs-journey-title">Just finished a book</p><p class="cs-journey-emotion">&#8220;Tengo ganas de leer algo nuevo&#8221;</p><p class="cs-journey-opp-title">Design opportunity</p><p class="cs-journey-opp">Suggest books based on previous reads and current mood on open.</p></div>
+        <div class="cs-journey-stage"><div class="cs-journey-num">02</div><p class="cs-journey-title">Scrolls social + Goodreads</p><p class="cs-journey-emotion">&#8220;No s&#233; qu&#233; elegir&#8230; nada me convence&#8221;</p><p class="cs-journey-opp-title">Design opportunity</p><p class="cs-journey-opp">Swipe tool to filter quickly. Not interested button. No repeated suggestions.</p></div>
+        <div class="cs-journey-stage"><div class="cs-journey-num">03</div><p class="cs-journey-title">Found an option, unsure</p><p class="cs-journey-emotion">&#8220;Esta app me muestra lo mismo de siempre&#8221;</p><p class="cs-journey-opp-title">Design opportunity</p><p class="cs-journey-opp">Preview pages, trope tags, mood match and community reviews.</p></div>
+        <div class="cs-journey-stage"><div class="cs-journey-num">04</div><p class="cs-journey-title">Finds her next book</p><p class="cs-journey-emotion">&#8220;&#161;Este libro suena a algo que me va a gustar!&#8221;</p><p class="cs-journey-opp-title">Design opportunity</p><p class="cs-journey-opp">Optional reading groups by subgenre or trope.</p></div>
+      </div>
+    </div>
+    <div class="cs-section" data-cs-section="6">
+      <p class="cs-section-label">Information Architecture</p>
+      <h2 class="cs-section-heading">Structure built from<br/><em>what users actually group</em></h2>
+      <p class="cs-body-text">Card sorting with 10 participants revealed users naturally separate <strong>discovery</strong> from <strong>personal library management</strong> &#8212; these became the two primary navigation hubs.</p>
+      <div style="margin-top:2rem">
+        <div class="cs-sitemap-root"><div class="cs-sitemap-node-main">Home / Discovery</div></div>
+        <div class="cs-sitemap-branches">
+          <div class="cs-sitemap-branch"><p class="cs-sitemap-branch-title">Explore</p><div class="cs-sitemap-items"><div class="cs-sitemap-item">Popular books</div><div class="cs-sitemap-item">By genre</div><div class="cs-sitemap-item">By mood</div><div class="cs-sitemap-item">By tropes</div><div class="cs-sitemap-item">Content tags</div></div></div>
+          <div class="cs-sitemap-branch"><p class="cs-sitemap-branch-title">My Library</p><div class="cs-sitemap-items"><div class="cs-sitemap-item">Books read</div><div class="cs-sitemap-item">Saved</div><div class="cs-sitemap-item">TBR list</div><div class="cs-sitemap-item">Current mood</div><div class="cs-sitemap-item">Fav tropes</div></div></div>
+          <div class="cs-sitemap-branch"><p class="cs-sitemap-branch-title">Profile</p><div class="cs-sitemap-items"><div class="cs-sitemap-item">User info</div><div class="cs-sitemap-item">Reading history</div><div class="cs-sitemap-item">Preferences</div><div class="cs-sitemap-item">Settings</div></div></div>
+          <div class="cs-sitemap-branch"><p class="cs-sitemap-branch-title">Community</p><div class="cs-sitemap-items"><div class="cs-sitemap-item">Reviews</div><div class="cs-sitemap-item">Write a review</div><div class="cs-sitemap-item">Forum</div><div class="cs-sitemap-item">Fan art</div></div></div>
+          <div class="cs-sitemap-branch"><p class="cs-sitemap-branch-title">Other</p><div class="cs-sitemap-items"><div class="cs-sitemap-item">Help</div><div class="cs-sitemap-item">Policies</div><div class="cs-sitemap-item">Privacy</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="cs-section" data-cs-section="7">
+      <p class="cs-section-label">Research Conclusions</p>
+      <h2 class="cs-section-heading">What the research<br/><em>actually said</em></h2>
+      <div class="cs-conclusions">
+        <div class="cs-conclusion-item"><div class="cs-conclusion-num">1</div><div class="cs-conclusion-text">Readers want a tool that <strong>respects their independence</strong> while helping them decide &#8212; not one that pushes trending titles.</div></div>
+        <div class="cs-conclusion-item"><div class="cs-conclusion-num">2</div><div class="cs-conclusion-text"><strong>No existing app lets users reject books, filter by tropes, or preview tone</strong> before committing. Critical unmet need.</div></div>
+        <div class="cs-conclusion-item"><div class="cs-conclusion-num">3</div><div class="cs-conclusion-text">Social features are valued <strong>as an optional layer</strong>, not as the core. Primary experience must feel personal.</div></div>
+        <div class="cs-conclusion-item"><div class="cs-conclusion-num">4</div><div class="cs-conclusion-text">The ideal design is <strong>clean, intuitive, and visually appealing</strong> &#8212; focused on book content, not social networking.</div></div>
+      </div>
+    </div>
+    <div class="cs-section" data-cs-section="8">
+      <p class="cs-section-label">MVP Definition</p>
+      <h2 class="cs-section-heading">What to build first &#8212;<br/><em>and what to earn later</em></h2>
+      <div class="cs-mvp">
+        <div>
+          <p class="cs-mvp-col-title must">Must-have for v1</p>
+          <div class="cs-mvp-list">
+            <div class="cs-mvp-item must-item">Account login &#8212; everything personalised to the user</div>
+            <div class="cs-mvp-item must-item">Book explorer: genre, tropes, pace, emotional tone, ending type</div>
+            <div class="cs-mvp-item must-item">Book status: want to read / left it / read / favourite</div>
+            <div class="cs-mvp-item must-item">Emotional reviews with tags like &#8220;felt like a hug&#8221;</div>
+            <div class="cs-mvp-item must-item">Affinity algorithm based on reads and trope preferences</div>
+            <div class="cs-mvp-item must-item">Custom tags (&#8220;for when I need to cry&#8221;, &#8220;read before sleeping&#8221;)</div>
+          </div>
+        </div>
+        <div>
+          <p class="cs-mvp-col-title nice">Nice-to-have for v2+</p>
+          <div class="cs-mvp-list">
+            <div class="cs-mvp-item nice-item">Mood picker &#8212; recs based on how you feel today</div>
+            <div class="cs-mvp-item nice-item">Shared reading mode with chapter discussion</div>
+            <div class="cs-mvp-item nice-item">First pages preview before deciding</div>
+            <div class="cs-mvp-item nice-item">Sensitive content / trigger warnings from community</div>
+            <div class="cs-mvp-item nice-item">Book recognition by photo</div>
+            <div class="cs-mvp-item nice-item">Kindle Unlimited / Scribd integration</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cs-cta-band">
+      <div class="cs-cta-text">
+        <h3>See the prototype<br/><em>in action</em></h3>
+        <p>The full interactive Figma prototype &#8212; explore onboarding, swipe flow, and book detail screens.</p>
+      </div>
+      <a href="https://www.figma.com/proto/eOQg4k7ViPvvLpiOfPTiN1/BookCrush?node-id=102-514&t=HZFjSqo9W2No1U0u-1" target="_blank" class="cs-cta-btn">Open Figma Prototype &#8594;</a>
+    </div>
+  </div>
+</div>
+
+<script>
+document.documentElement.classList.add('js-loaded');
+
+var state = {};
+['bc','hs','ka'].forEach(function(id){ state[id] = 0; });
 function updateCarousel(id) {
-  const slides = document.getElementById('cs-' + id);
-  const dots = document.querySelectorAll('#cd-' + id + ' .carousel-dot');
-  const count = slides.children.length;
-  const idx = state[id];
-  slides.style.transform = 'translateX(-' + (idx * 100) + '%)';
-  dots.forEach((d,i) => d.classList.toggle('active', i === idx));
+  var slides = document.getElementById('cs-' + id);
+  var dots = document.querySelectorAll('#cd-' + id + ' .carousel-dot');
+  if (!slides) return;
+  slides.style.transform = 'translateX(-' + (state[id] * 100) + '%)';
+  dots.forEach(function(d,i){ d.classList.toggle('active', i === state[id]); });
 }
 function slide(id, dir) {
-  const count = document.getElementById('cs-' + id).children.length;
-  state[id] = (state[id] + dir + count) % count;
+  var s = document.getElementById('cs-' + id);
+  if (!s) return;
+  state[id] = (state[id] + dir + s.children.length) % s.children.length;
   updateCarousel(id);
 }
-function goTo(id, idx) {
-  state[id] = idx;
-  updateCarousel(id);
-}
+function goTo(id, idx) { state[id] = idx; updateCarousel(id); }
 
-// ── NAV ──
-const nav = document.getElementById('main-nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 60);
+var nav = document.getElementById('main-nav');
+window.addEventListener('scroll', function(){
+  if (nav) nav.classList.toggle('scrolled', window.scrollY > 60);
 });
 
-// ── REVEAL ──
-// Use IntersectionObserver with instant fallback for local file opening
 function activateReveals() {
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-    reveals.forEach(el => obs.observe(el));
-    // Fallback: if after 800ms some still aren't visible (file:// protocol issue), show them all
-    setTimeout(() => {
-      reveals.forEach(el => { if (!el.classList.contains('visible')) el.classList.add('visible'); });
-    }, 800);
-  } else {
-    reveals.forEach(el => el.classList.add('visible'));
-  }
+  var reveals = document.querySelectorAll('.reveal');
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+  reveals.forEach(function(el){ obs.observe(el); });
 }
-
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', activateReveals);
 } else {
   activateReveals();
+}
+
+function openCS() {
+  var ov = document.getElementById('cs-overlay');
+  if (!ov) return;
+  ov.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  buildProgressDots();
+  setTimeout(animateBars, 500);
+}
+function closeCS() {
+  var ov = document.getElementById('cs-overlay');
+  if (!ov) return;
+  ov.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeCS(); });
+
+function buildProgressDots() {
+  var sections = document.querySelectorAll('[data-cs-section]');
+  var container = document.getElementById('cs-progress-dots');
+  if (!container) return;
+  container.innerHTML = '';
+  sections.forEach(function(s,i){
+    var btn = document.createElement('button');
+    btn.className = 'cs-progress-dot' + (i === 0 ? ' active' : '');
+    btn.onclick = function(){ s.scrollIntoView({behavior:'smooth',block:'start'}); };
+    container.appendChild(btn);
+  });
+}
+
+var csOv = document.getElementById('cs-overlay');
+if (csOv) {
+  csOv.addEventListener('scroll', function(){
+    var sections = document.querySelectorAll('[data-cs-section]');
+    var dots = document.querySelectorAll('.cs-progress-dot');
+    var top = this.scrollTop + 120;
+    var active = 0;
+    sections.forEach(function(s,i){ if (s.offsetTop <= top) active = i; });
+    dots.forEach(function(d,i){ d.classList.toggle('active', i === active); });
+  });
+}
+
+function animateBars() {
+  document.querySelectorAll('.cs-bar-fill').forEach(function(bar){
+    bar.style.width = bar.dataset.width;
+  });
 }
 </script>
 </body>
